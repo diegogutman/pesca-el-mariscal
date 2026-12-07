@@ -28,11 +28,34 @@
 
   // Fotos de capturas (se abren en el visor)
   const PHOTOS = [
-    { src: 'media/f2.jpg', cap: 'Pez limón a bordo' },
-    { src: 'media/f1.jpg', cap: 'Un tiburón para la foto' },
-    { src: 'media/v15.jpg', cap: 'El balde lleno' },
-    { src: 'media/v05.jpg', cap: 'Pesca del día en el bidón' }
+    'media/fotos/n09.jpg',
+    'media/fotos/n07.jpg',
+    'media/fotos/n21.jpg',
+    'media/fotos/n11.jpg',
+    'media/fotos/n16.jpg',
+    'media/fotos/n04.jpg',
+    'media/f2.jpg',
+    'media/fotos/n03.jpg',
+    'media/fotos/n17.jpg',
+    'media/fotos/n10.jpg',
+    'media/fotos/n13.jpg',
+    'media/fotos/n20.jpg',
+    'media/fotos/n05.jpg',
+    'media/fotos/n22.jpg',
+    'media/fotos/n06.jpg',
+    'media/fotos/n12.jpg',
+    'media/fotos/n01.jpg',
+    'media/f1.jpg',
+    'media/fotos/n18.jpg',
+    'media/fotos/n19.jpg',
+    'media/fotos/n15.jpg',
+    'media/fotos/n02.jpg',
+    'media/fotos/n08.jpg',
+    'media/fotos/n14.jpg',
+    'media/v15.jpg',
+    'media/v05.jpg'
   ];
+  const SHOW = 12;
 
   // Comentarios reales que publicaron clientes (sin nombres)
   const QUOTES = [
@@ -74,8 +97,13 @@
   $('inc').innerHTML = INC.map(([ic, t, d, key]) =>
     `<div class="it${key ? ' key' : ''} rv"><span class="ic"><svg viewBox="0 0 32 32" aria-hidden="true">${ICON[ic]}</svg></span><h3>${t}</h3><p>${d}</p></div>`).join('');
 
-  $('catch').innerHTML = PHOTOS.map((p, i) =>
-    `<button type="button" class="rv" data-i="${i}" aria-label="Ver foto: ${p.cap}"><img src="${p.src}" alt="${p.cap}" loading="lazy"><span>${p.cap}</span></button>`).join('');
+  $('catch').innerHTML = PHOTOS.map((src, i) =>
+    `<button type="button" data-i="${i}"${i >= SHOW ? ' class="hide"' : ''} aria-label="Ver foto ${i + 1} de ${PHOTOS.length}"><img src="${src}" alt="Captura a bordo del semirrígido El Mariscal" loading="lazy"></button>`).join('');
+  $('more').textContent = `Ver todas las fotos (${PHOTOS.length})`;
+  $('more').addEventListener('click', () => {
+    document.querySelectorAll('#catch .hide').forEach(b => b.classList.remove('hide'));
+    $('more').parentElement.remove();
+  });
 
   $('quotes').innerHTML = QUOTES.map(([q, who]) =>
     `<figure class="quote rv"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 26v-8c0-6 3-10 9-12l1 3c-3 1.5-5 4-5 7h4v10zm14 0v-8c0-6 3-10 9-12l1 3c-3 1.5-5 4-5 7h4v10z" fill="currentColor"/></svg><blockquote>${q}</blockquote><figcaption>${who}</figcaption></figure>`).join('');
@@ -156,7 +184,7 @@
   // ---------- Visor de fotos ----------
   const lb = $('lb'), lbimg = $('lbimg'), lbcap = $('lbcap');
   let cur = 0, lastFocus = null;
-  const show = i => { cur = (i + PHOTOS.length) % PHOTOS.length; lbimg.src = PHOTOS[cur].src; lbimg.alt = PHOTOS[cur].cap; lbcap.textContent = PHOTOS[cur].cap; };
+  const show = i => { cur = (i + PHOTOS.length) % PHOTOS.length; lbimg.src = PHOTOS[cur]; lbimg.alt = 'Captura a bordo del semirrígido El Mariscal'; lbcap.textContent = `${cur + 1} / ${PHOTOS.length}`; };
   const openLb = i => { lastFocus = document.activeElement; show(i); lb.hidden = false; document.body.style.overflow = 'hidden'; $('lbx').focus(); };
   const closeLb = () => { lb.hidden = true; document.body.style.overflow = ''; lastFocus && lastFocus.focus(); };
   $('catch').addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (b) openLb(+b.dataset.i); });

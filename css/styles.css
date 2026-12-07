@@ -120,12 +120,28 @@ a:focus-visible,button:focus-visible{outline:3px solid #ffb020;outline-offset:3p
 .vcard.on .cap{opacity:0}
 .vcard .dur{position:absolute;top:10px;right:10px;background:rgba(4,25,31,.75);color:#fff;font-size:13px;padding:2px 8px;border-radius:99px;pointer-events:none}
 
-/* capturas */
-.catch{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:14px}
-.catch button{position:relative;padding:0;border:0;border-radius:18px;overflow:hidden;cursor:zoom-in;background:var(--sea2);aspect-ratio:3/4}
-.catch button img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+/* capturas: mosaico que respeta el formato de cada foto */
+.catch{columns:4 220px;column-gap:14px}
+.catch button{display:block;width:100%;margin:0 0 14px;padding:0;border:0;border-radius:16px;overflow:hidden;cursor:zoom-in;background:var(--sea2);break-inside:avoid;box-shadow:0 8px 24px rgba(8,49,60,.16)}
+.catch button img{width:100%;height:auto;transition:transform .5s}
 .catch button:hover img{transform:scale(1.04)}
-.catch button span{position:absolute;left:0;right:0;bottom:0;padding:32px 14px 12px;text-align:left;color:#fff;font-size:15px;font-weight:500;background:linear-gradient(180deg,transparent,rgba(8,49,60,.88))}
+.catch button.hide{display:none}
+.more-wrap{text-align:center;margin-top:18px}
+.more-wrap .btn{margin-top:0}
+
+/* facebook */
+.fb-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px 64px;align-items:center}
+.btn.fb{background:#1877f2;color:#fff;margin-top:24px}
+.btn.fb:hover{background:#0f63d0}
+.btn.fb svg{width:22px;height:22px}
+.fb-shot{display:block;text-decoration:none;border-radius:16px;overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:0 24px 60px rgba(8,49,60,.22);transition:transform .25s}
+.fb-shot:hover{transform:translateY(-3px)}
+.fb-bar{display:flex;align-items:center;gap:6px;padding:10px 14px;background:#eef1f4;border-bottom:1px solid #dde3e8;font-size:13px;color:#5b6770}
+.fb-bar i{width:10px;height:10px;border-radius:50%;background:#c9d1d8}
+.fb-bar span{margin-left:8px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.fb-shot img{width:100%}
+.foot-fb{display:inline-flex;align-items:center;gap:6px}
+.foot-fb svg{width:18px;height:18px}
 
 /* opiniones */
 .quotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
@@ -223,7 +239,7 @@ img[src^="media/"],video[poster^="media/"]{filter:saturate(1.12) contrast(1.06)}
 @media (max-width:1000px){
   .split-inc,.place-grid,.day-grid,.contact-in{grid-template-columns:minmax(0,1fr)}
   .intro{position:static}
-  .catch{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fb-grid{grid-template-columns:minmax(0,1fr)}
   .quotes{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:880px){
@@ -247,6 +263,8 @@ img[src^="media/"],video[poster^="media/"]{filter:saturate(1.12) contrast(1.06)}
   .faq{grid-template-columns:minmax(0,1fr)}
   .bring ul{columns:1}
   .vids{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .catch{columns:2;column-gap:10px}
+  .catch button{margin-bottom:10px}
   .vcard .play{width:56px;height:56px}
   .lb{grid-template-columns:44px minmax(0,1fr) 44px;padding:16px 4px}
   .lb-n{width:40px;height:40px;font-size:26px}
