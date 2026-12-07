@@ -28,7 +28,6 @@
 
   // Fotos de capturas (se abren en el visor)
   const PHOTOS = [
-    'media/fotos/n09.jpg',
     'media/fotos/n07.jpg',
     'media/fotos/n21.jpg',
     'media/fotos/n11.jpg',
@@ -57,12 +56,6 @@
   ];
   const SHOW = 12;
 
-  // Comentarios reales que publicaron clientes (sin nombres)
-  const QUOTES = [
-    ['Maxi capo, excelente. Todos pescamos hasta cansarnos.', 'Cliente, en sus redes'],
-    ['¡Qué pesca metimos con El Mariscal del amigo Maxi!', 'Cliente, en sus redes'],
-    ['Casi me llevo a dar unas vueltas ese loco, jajaja.', 'Cliente, sobre un pique fuerte']
-  ];
 
   // Videos de las salidas. cut = recorte superior para ocultar encabezados de historias.
   const VIDS = [
@@ -104,9 +97,6 @@
     document.querySelectorAll('#catch .hide').forEach(b => b.classList.remove('hide'));
     $('more').parentElement.remove();
   });
-
-  $('quotes').innerHTML = QUOTES.map(([q, who]) =>
-    `<figure class="quote rv"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 26v-8c0-6 3-10 9-12l1 3c-3 1.5-5 4-5 7h4v10zm14 0v-8c0-6 3-10 9-12l1 3c-3 1.5-5 4-5 7h4v10z" fill="currentColor"/></svg><blockquote>${q}</blockquote><figcaption>${who}</figcaption></figure>`).join('');
 
   $('vids').innerHTML = VIDS.map(v => `
     <div class="vcard${v.big ? ' big' : ''}${v.fit ? ' fit' : ''}" data-v="${v.id}"${v.cut ? ` style="--cut:${v.cut}"` : ''}${v.zoom ? ` style="--zoom:${v.zoom}"` : ''}>
