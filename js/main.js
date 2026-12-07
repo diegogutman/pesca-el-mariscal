@@ -6,11 +6,6 @@
   const fmt = n => '$ ' + n.toLocaleString('es-AR');
 
   // ---------- Datos ----------
-  const TRIPS = [
-    { h: 4, name: 'Media jornada', img: 'media/v13.jpg', desc: 'Ideal para la primera vez o para ir con chicos.', items: ['Pesqueros cercanos a la costa', 'Pesca de fondo y variada', 'Equipo y carnada incluidos'], p: 65000 },
-    { h: 5, name: 'Jornada clásica', img: 'media/v14.jpg', desc: 'La más elegida: tiempo para probar dos o tres pesqueros.', items: ['Pesqueros intermedios', 'Cambio de zona según el pique', 'Equipo, carnada y hielo incluidos'], p: 78000, star: true },
-    { h: 6, name: 'Jornada completa', img: 'media/f2.jpg', desc: 'Para ir más lejos y buscar piezas grandes.', items: ['Pesqueros de afuera', 'Más horas sobre el pique', 'Equipo, carnada, hielo y fileteado'], p: 92000 }
-  ];
 
   const ICON = {
     rod: '<path d="M6 27L25 4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="10" cy="22" r="3.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M25 4q4 9 1 16a3 3 0 1 1-4-1.5" fill="none" stroke="#e63323" stroke-width="2"/>',
@@ -27,17 +22,9 @@
     ['guide', 'Patrón y guía', 'Patrón al timón y un guía que te ayuda a encarnar, tirar y sacar.'],
     ['safe', 'Seguridad a bordo', 'Chalecos salvavidas para todos los pescadores.'],
     ['cool', 'Bidones para tu pesca', 'Lo que sacás vuelve con vos a casa.'],
-    ['group', 'Grupos chicos', 'Hasta 4 pescadores por bote, con lugar para tirar cómodo.']
+    ['group', 'Hasta 8 pescadores', 'Lugar para tirar cómodo, solo o con tu grupo.']
   ];
 
-  const SCHED = [
-    ['06:30', 'Encuentro en la playa', 'Charla de seguridad, chalecos y presentación del guía.'],
-    ['06:50', 'Salida', 'El semirrígido entra al agua, pasamos la rompiente y vamos al primer pesquero.'],
-    ['07:20', 'Primeras bajadas', 'Equipos armados y carnada lista: el guía te muestra cómo encarnar y tirar.'],
-    ['09:00', 'Cambio de pesquero', 'Si el pique afloja, buscamos otra zona.'],
-    ['10:45', 'Últimos tiros', 'Guardamos equipos y la pesca va a los bidones.'],
-    ['11:30', 'Regreso', 'Volvés a la playa con tu pesca y las fotos del día.']
-  ];
 
   // Fotos de capturas (se abren en el visor)
   const PHOTOS = [
@@ -76,7 +63,7 @@
     ['¿Qué pasa si hay mal tiempo?', 'La seguridad va primero: si el viento o el mar no acompañan, reprogramamos la salida sin costo.'],
     ['¿Puedo llevar mi propio equipo?', 'Sí, podés traer tus cañas y señuelos. Igual tenés el equipo del bote a disposición.'],
     ['¿Pueden venir chicos?', 'Sí, acompañados por un adulto. Consultanos la edad antes de reservar.'],
-    ['¿Me llevo lo que pesco?', 'Sí. Respetamos las medidas mínimas y los cupos; el resto vuelve con vos.'],
+    ['¿Me llevo lo que pesco?', 'Sí. Respetamos las medidas mínimas y las especies protegidas.'],
     ['¿Cómo se reserva?', 'Escribinos por WhatsApp con la fecha, la duración y cuántos son, y te confirmamos disponibilidad y horario.']
   ];
 
@@ -86,18 +73,6 @@
 
   $('inc').innerHTML = INC.map(([ic, t, d, key]) =>
     `<div class="it${key ? ' key' : ''} rv"><span class="ic"><svg viewBox="0 0 32 32" aria-hidden="true">${ICON[ic]}</svg></span><h3>${t}</h3><p>${d}</p></div>`).join('');
-
-  $('trips').innerHTML = TRIPS.map(t => `
-    <article class="trip${t.star ? ' star' : ''} rv">
-      <div class="pic"><img src="${t.img}" alt="" loading="lazy">${t.star ? '<span class="tag">La más elegida</span>' : ''}<span class="hrs">${t.h}<small>horas</small></span></div>
-      <div class="body">
-        <h3>${t.name}</h3>
-        <p>${t.desc}</p>
-        <ul>${t.items.map(i => `<li>${i}</li>`).join('')}</ul>
-        <div class="price"><b>${fmt(t.p)}</b><span>por persona</span></div>
-        <a class="btn ${t.star ? 'wa' : 'acc'}" href="${waLink(`Hola, quiero reservar la salida de ${t.h} horas (${t.name}).`)}" target="_blank" rel="noopener">Consultar ${t.h} horas</a>
-      </div>
-    </article>`).join('');
 
   $('catch').innerHTML = PHOTOS.map((p, i) =>
     `<button type="button" class="rv" data-i="${i}" aria-label="Ver foto: ${p.cap}"><img src="${p.src}" alt="${p.cap}" loading="lazy"><span>${p.cap}</span></button>`).join('');
@@ -113,9 +88,6 @@
       <button class="play" type="button" aria-label="Reproducir: ${v.cap}">${playIcon}</button>
       ${v.cut ? '' : `<span class="cap">${v.cap}</span>`}
     </div>`).join('');
-
-  $('sched').innerHTML = SCHED.map(([h, t, d]) =>
-    `<li><time>${h}</time><div><b>${t}</b><span>${d}</span></div></li>`).join('');
 
   $('faq').innerHTML = FAQ.map(([q, a]) => `<div><h3>${q}</h3><p>${a}</p></div>`).join('');
 

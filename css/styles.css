@@ -82,10 +82,8 @@ a:focus-visible,button:focus-visible{outline:3px solid #ffb020;outline-offset:3p
 .facts div{border-top:1px solid rgba(255,255,255,.3);padding:14px 14px 0 0}
 .facts b{display:block;font:800 clamp(26px,2.8vw,36px)/1 "Barlow Condensed",sans-serif;white-space:nowrap}
 .facts span{font-size:15px;color:#b9d0d0}
-.hero-media{position:relative;justify-self:center;width:min(100%,420px);padding:0 0 40px 40px}
+.hero-media{position:relative;justify-self:center;width:min(100%,400px)}
 .hero-vid{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:24px;background:var(--sea2);box-shadow:0 30px 60px rgba(0,0,0,.35);border:4px solid rgba(255,255,255,.08)}
-.hero-pic{position:absolute;left:0;bottom:0;width:44%;margin:0;border-radius:18px;overflow:hidden;border:4px solid var(--foam);box-shadow:0 18px 40px rgba(0,0,0,.35);transform:rotate(-4deg)}
-.hero-pic img{width:100%;aspect-ratio:3/4;object-fit:cover}
 
 /* qué incluye */
 .split-inc{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.5fr);gap:40px 64px;align-items:start}
@@ -99,27 +97,6 @@ a:focus-visible,button:focus-visible{outline:3px solid #ffb020;outline-offset:3p
 .it.key{background:var(--sea);border-color:var(--sea);color:#fff}
 .it.key .ic{background:rgba(255,255,255,.1);color:#fff}
 .it.key p{color:#c4d9d8}
-
-/* excursiones */
-.trips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
-.trip{background:var(--sea2);border:1px solid var(--sea3);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
-.trip .pic{position:relative;height:200px}
-.trip .pic img{width:100%;height:100%;object-fit:cover}
-.trip .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,49,60,0) 35%,rgba(8,49,60,.88))}
-.trip .hrs{position:absolute;left:22px;bottom:12px;z-index:1;font:800 60px/1 "Barlow Condensed",sans-serif;white-space:nowrap;color:#fff}
-.trip .hrs small{font-size:24px;margin-left:4px}
-.trip .tag{position:absolute;top:14px;right:14px;z-index:1;background:var(--acc);color:#fff;font-weight:600;font-size:14px;padding:4px 12px;border-radius:99px}
-.trip .body{padding:22px;display:flex;flex-direction:column;gap:12px;flex:1}
-.trip .body>p{color:#c4d9d8}
-.trip ul{margin:0;padding:0;list-style:none;font-size:16px}
-.trip li{padding:7px 0 7px 28px;border-top:1px solid var(--sea3);position:relative}
-.trip li::before{content:"";position:absolute;left:4px;top:13px;width:12px;height:7px;border-left:2px solid var(--acc);border-bottom:2px solid var(--acc);transform:rotate(-45deg)}
-.price{margin-top:auto;display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;padding-top:8px}
-.price b{font:700 32px "Barlow Condensed",sans-serif;white-space:nowrap}
-.price span{font-size:15px;color:#c4d9d8}
-.trip.star{background:var(--foam);color:var(--ink);border-color:var(--foam)}
-.trip.star .body>p,.trip.star .price span{color:var(--soft)}
-.trip.star li{border-color:var(--line)}
 
 /* lugar */
 .place-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px 64px;align-items:center}
@@ -163,14 +140,13 @@ a:focus-visible,button:focus-visible{outline:3px solid #ffb020;outline-offset:3p
 .vids .vcard.big .cap{font-size:18px;padding:48px 20px 18px}
 
 /* el día */
-.day-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px 64px;align-items:start}
-.sched{list-style:none;margin:28px 0 0;padding:0;border-top:2px solid var(--ink)}
-.sched li{display:grid;grid-template-columns:5em minmax(0,1fr);gap:18px;padding:16px 0;border-bottom:1px solid var(--line)}
-.sched time{font:800 32px/1 "Barlow Condensed",sans-serif;color:var(--acc-dk);white-space:nowrap}
-.sched b{display:block;font-size:18px}
-.sched span{color:var(--soft);font-size:16px}
+.day-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px 64px;align-items:center}
+.meet{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center;margin-top:28px;padding:24px 0;border-top:2px solid var(--ink);border-bottom:1px solid var(--line)}
+.meet time{font:800 clamp(56px,7vw,84px)/1 "Barlow Condensed",sans-serif;color:var(--acc-dk);white-space:nowrap}
+.meet b{display:block;font:700 26px/1.1 "Barlow Condensed",sans-serif}
+.meet span{display:block;color:var(--soft);margin-top:6px}
 .day-grid .ph{aspect-ratio:4/3}
-.bring{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:18px}
+.bring{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:24px}
 .bring ul{margin:12px 0 0;padding-left:20px;columns:2;column-gap:28px}
 .bring li{margin:4px 0;break-inside:avoid}
 
@@ -211,7 +187,6 @@ img[src^="media/"],video[poster^="media/"]{filter:saturate(1.12) contrast(1.06)}
 .vcard.fit video{object-fit:contain}
 .vcard[style*="--zoom"] video{transform:scale(var(--zoom))}
 .vcard::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);pointer-events:none}
-.trip .pic img{object-position:center 30%}
 .catch button{box-shadow:0 10px 30px rgba(8,49,60,.18)}
 
 /* pie */
@@ -248,9 +223,6 @@ img[src^="media/"],video[poster^="media/"]{filter:saturate(1.12) contrast(1.06)}
 @media (max-width:1000px){
   .split-inc,.place-grid,.day-grid,.contact-in{grid-template-columns:minmax(0,1fr)}
   .intro{position:static}
-  .trips{grid-template-columns:minmax(0,1fr)}
-  .trip{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
-  .trip .pic{height:auto;min-height:240px}
   .catch{grid-template-columns:repeat(2,minmax(0,1fr))}
   .quotes{grid-template-columns:minmax(0,1fr)}
 }
@@ -271,10 +243,7 @@ img[src^="media/"],video[poster^="media/"]{filter:saturate(1.12) contrast(1.06)}
   .cta .btn{flex:1 1 100%}
   .facts{margin-top:28px}
   .facts span{font-size:14px}
-  .hero-media{padding:0 0 30px 30px}
   .inc{grid-template-columns:minmax(0,1fr)}
-  .trip{display:flex}
-  .trip .pic{height:180px;min-height:0}
   .faq{grid-template-columns:minmax(0,1fr)}
   .bring ul{columns:1}
   .vids{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
