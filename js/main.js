@@ -12,7 +12,7 @@
     bait: '<path d="M3 16c6-7 15-8 22-1-7 7-16 6-22 1z" fill="#e63323"/><path d="M25 15l5-4v9z" fill="#e63323"/><circle cx="9" cy="15" r="1.6" fill="#fff"/>',
     guide: '<circle cx="16" cy="10" r="5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M6 29c1.5-7 5.5-10 10-10s8.5 3 10 10" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M10 7h12" stroke="#e63323" stroke-width="2.2"/>',
     safe: '<path d="M16 3l10 4v8c0 7-4.5 11.5-10 13-5.5-1.5-10-6-10-13V7z" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M11 15.5l3.5 3.5 6.5-7" fill="none" stroke="#e63323" stroke-width="2.2"/>',
-    cool: '<rect x="4" y="10" width="24" height="17" rx="3" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M4 16h24M11 10V7h10v3" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M13 21.5h6" stroke="#e63323" stroke-width="2.2"/>',
+    cool: '<rect x="5" y="5" width="22" height="5" rx="1.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M7.5 10h17l-1.8 16.2a2.2 2.2 0 0 1-2.2 1.8h-9a2.2 2.2 0 0 1-2.2-1.8z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M11 15.5h10M11.6 20.5h8.8" stroke="#e63323" stroke-width="2.2" stroke-linecap="round"/>',
     group: '<circle cx="10" cy="11" r="4" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="22" cy="11" r="4" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M3 27c1-6 3.5-9 7-9s6 3 7 9M15 27c1-6 3.5-9 7-9s6 3 7 9" fill="none" stroke="currentColor" stroke-width="2.2"/>'
   };
 
@@ -21,8 +21,8 @@
     ['bait', 'Carnada fresca', 'Lista y cortada a bordo, según lo que pida el pique del día.', true],
     ['guide', 'Patrón y guía', 'Patrón al timón y un guía que te ayuda a encarnar, tirar y sacar.'],
     ['safe', 'Seguridad a bordo', 'Chalecos salvavidas para todos los pescadores.'],
-    ['cool', 'Bidones para tu pesca', 'Lo que sacás vuelve con vos a casa.'],
-    ['group', 'Hasta 8 pescadores', 'Lugar para tirar cómodo, solo o con tu grupo.']
+    ['cool', 'Tachos para tu pesca', 'Lo que sacás vuelve con vos a casa.'],
+    ['group', 'Hasta 8 pescadores', 'Lugar para pescar cómodo, solo o con tu grupo.']
   ];
 
 
