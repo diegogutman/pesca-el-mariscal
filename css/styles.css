@@ -70,8 +70,9 @@ a:focus-visible,button:focus-visible{outline:3px solid #ffb020;outline-offset:3p
 .burger[aria-expanded=true] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 
 /* portada */
-.hero{background:radial-gradient(120% 90% at 85% 10%,#13586a 0%,var(--sea) 55%);color:#fff;padding:110px var(--pad) clamp(48px,6vw,80px);overflow:hidden}
-.hero-in{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:40px 64px;align-items:center}
+.hero{position:relative;background:var(--sea);color:#fff;padding:110px var(--pad) clamp(48px,6vw,80px);overflow:hidden}
+.hero-veil{position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,49,60,.96) 0%,rgba(8,49,60,.86) 42%,rgba(8,49,60,.55) 100%),linear-gradient(180deg,rgba(8,49,60,.5) 0%,rgba(8,49,60,0) 30%,rgba(8,49,60,.6) 100%)}
+.hero-in{position:relative;z-index:1;max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:40px 64px;align-items:center}
 .place{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:16px;background:rgba(255,255,255,.1);padding:6px 14px 6px 10px;border-radius:99px;margin-bottom:18px}
 .place svg{width:18px;height:18px;color:var(--acc)}
 .hero h1{font-size:clamp(46px,6.4vw,92px);font-weight:800}
@@ -181,7 +182,6 @@ a:focus-visible,button:focus-visible{outline:3px solid #ffb020;outline-offset:3p
 
 /* contacto */
 .contact{position:relative;overflow:hidden;color:#fff;padding:clamp(72px,9vw,128px) var(--pad);background:var(--sea)}
-.contact>img{position:absolute;inset:-20px;width:calc(100% + 40px);height:calc(100% + 40px);object-fit:cover;filter:blur(6px);max-width:none}
 .contact-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,49,60,.96) 0%,rgba(8,49,60,.82) 55%,rgba(8,49,60,.6) 100%)}
 .contact-in{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px 64px;align-items:center}
 .contact .lead{color:#d3e4e3}
@@ -193,12 +193,34 @@ a:focus-visible,button:focus-visible{outline:3px solid #ffb020;outline-offset:3p
 .wl{color:var(--soft);font-size:16px}
 .wacard .btn{margin-top:8px;width:100%}
 
+/* parallax */
+.px{position:absolute;inset:0;overflow:hidden}
+.px-img{position:absolute;left:0;top:-15%;width:100%;height:130%;max-width:none;object-fit:cover;will-change:transform}
+.pxband{position:relative;overflow:hidden;min-height:clamp(380px,62vh,600px);display:grid;align-items:end;color:#fff;padding:clamp(40px,6vw,80px) var(--pad);background:var(--sea)}
+.pxband::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,49,60,.15) 0%,rgba(8,49,60,.25) 45%,rgba(8,49,60,.88) 100%)}
+.pxband-in{position:relative;z-index:1;max-width:1240px;width:100%;margin:0 auto}
+.pxband h2{font-size:clamp(38px,5.2vw,68px);max-width:20ch;text-shadow:0 2px 30px rgba(0,0,0,.35)}
+.pxband p{margin-top:12px;font-size:18px;color:#e3eeed}
+
+/* tratamiento de fotos y videos propios */
+img[src^="media/"],video[poster^="media/"]{filter:saturate(1.12) contrast(1.06)}
+.bf{position:relative;overflow:hidden;background:#04191f}
+.bf .bfbg{position:absolute;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);max-width:none;object-fit:cover;filter:blur(26px) brightness(.55) saturate(1.3)}
+.bf img:not(.bfbg){position:relative;object-fit:contain}
+.vcard .vbg{position:absolute;inset:-30px;width:calc(100% + 60px);height:calc(100% + 60px);max-width:none;object-fit:cover;filter:blur(22px) brightness(.5) saturate(1.3)}
+.vcard.fit video{object-fit:contain}
+.vcard[style*="--zoom"] video{transform:scale(var(--zoom))}
+.vcard::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);pointer-events:none}
+.trip .pic img{object-position:center 30%}
+.catch button{box-shadow:0 10px 30px rgba(8,49,60,.18)}
+
 /* pie */
 .foot{background:#05222a;color:#b9d0d0;font-size:15px;padding:40px var(--pad) 96px}
 .foot-in{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px 48px}
 .foot b{color:#fff;font:700 22px "Barlow Condensed",sans-serif}
 .foot p{margin-top:6px}
 .foot a{color:#fff}
+.credits{flex-basis:100%;font-size:13px;opacity:.8}
 
 /* botón flotante */
 .fab{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:max(18px,env(safe-area-inset-bottom,0px));z-index:30;width:62px;height:62px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 8px 22px rgba(0,0,0,.28);transition:transform .2s}

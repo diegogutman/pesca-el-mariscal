@@ -64,11 +64,11 @@
     { id: 'v04', cap: 'La pesca del día', d: 15, cut: '7%' },
     { id: 'v05', cap: 'El bidón cargado', d: 15 },
     { id: 'v11', cap: 'Rumbo al pesquero', d: 14 },
-    { id: 'v12', cap: 'Pescando a la deriva', d: 8 },
+    { id: 'v12', cap: 'Pescando a la deriva', d: 8, fit: true },
     { id: 'v01', cap: 'Listos para salir desde la playa', d: 71 },
-    { id: 'v07', cap: 'Visita en el pesquero', d: 12 },
+    { id: 'v07', cap: 'Visita en el pesquero', d: 12, zoom: 1.24 },
     { id: 'v10', cap: 'Atardecer en la escollera', d: 27 },
-    { id: 'v13', cap: 'Caña en mano', d: 3 }
+    { id: 'v13', cap: 'Caña en mano', d: 3, fit: true }
   ];
 
   const FAQ = [
@@ -106,7 +106,8 @@
     `<figure class="quote rv"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 26v-8c0-6 3-10 9-12l1 3c-3 1.5-5 4-5 7h4v10zm14 0v-8c0-6 3-10 9-12l1 3c-3 1.5-5 4-5 7h4v10z" fill="currentColor"/></svg><blockquote>${q}</blockquote><figcaption>${who}</figcaption></figure>`).join('');
 
   $('vids').innerHTML = VIDS.map(v => `
-    <div class="vcard${v.big ? ' big' : ''}" data-v="${v.id}"${v.cut ? ` style="--cut:${v.cut}"` : ''}>
+    <div class="vcard${v.big ? ' big' : ''}${v.fit ? ' fit' : ''}" data-v="${v.id}"${v.cut ? ` style="--cut:${v.cut}"` : ''}${v.zoom ? ` style="--zoom:${v.zoom}"` : ''}>
+      ${v.fit ? `<img class="vbg" src="media/${v.id}.jpg" alt="" loading="lazy">` : ''}
       <video src="media/${v.id}.mp4" poster="media/${v.id}.jpg" preload="none" playsinline></video>
       <span class="dur">${mmss(v.d)}</span>
       <button class="play" type="button" aria-label="Reproducir: ${v.cap}">${playIcon}</button>
@@ -147,6 +148,25 @@
   // Video de portada: sin movimiento si el usuario lo pidió
   const hero = document.querySelector('.hero-vid');
   if (hero && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { hero.removeAttribute('autoplay'); hero.pause(); }
+
+  // ---------- Parallax de las fotos de Santa Clara ----------
+  const pxImgs = [...document.querySelectorAll('.px-img')];
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let ticking = false;
+    const parallax = () => {
+      ticking = false;
+      const vh = window.innerHeight;
+      pxImgs.forEach(im => {
+        const r = im.parentElement.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > vh) return;
+        const p = (r.top + r.height / 2 - vh / 2) / (vh / 2 + r.height / 2);
+        im.style.transform = `translate3d(0,${(-p * r.height * 0.12).toFixed(1)}px,0)`;
+      });
+    };
+    window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(parallax); } }, { passive: true });
+    window.addEventListener('resize', parallax);
+    parallax();
+  }
 
   // ---------- Navegación ----------
   const nav = $('nav'), burger = $('burger'), menu = $('menu');
