@@ -6,52 +6,35 @@
 
   // ---------- Datos ----------
 
-  const ICON = {
-    rod: '<path d="M6 27L25 4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="10" cy="22" r="3.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M25 4q4 9 1 16a3 3 0 1 1-4-1.5" fill="none" stroke="#e63323" stroke-width="2"/>',
-    bait: '<path d="M3 16c6-7 15-8 22-1-7 7-16 6-22 1z" fill="#e63323"/><path d="M25 15l5-4v9z" fill="#e63323"/><circle cx="9" cy="15" r="1.6" fill="#fff"/>',
-    guide: '<circle cx="16" cy="10" r="5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M6 29c1.5-7 5.5-10 10-10s8.5 3 10 10" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M10 7h12" stroke="#e63323" stroke-width="2.2"/>',
-    safe: '<path d="M16 3l10 4v8c0 7-4.5 11.5-10 13-5.5-1.5-10-6-10-13V7z" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M11 15.5l3.5 3.5 6.5-7" fill="none" stroke="#e63323" stroke-width="2.2"/>',
-    cool: '<rect x="5" y="5" width="22" height="5" rx="1.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M7.5 10h17l-1.8 16.2a2.2 2.2 0 0 1-2.2 1.8h-9a2.2 2.2 0 0 1-2.2-1.8z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M11 15.5h10M11.6 20.5h8.8" stroke="#e63323" stroke-width="2.2" stroke-linecap="round"/>',
-    group: '<circle cx="10" cy="11" r="4" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="22" cy="11" r="4" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M3 27c1-6 3.5-9 7-9s6 3 7 9M15 27c1-6 3.5-9 7-9s6 3 7 9" fill="none" stroke="currentColor" stroke-width="2.2"/>'
-  };
-
-  const INC = [
-    ['rod', 'Equipo de pesca completo', 'Cañas, reeles, líneas, anzuelos y plomadas preparados para cada pesquero.', true],
-    ['bait', 'Carnada fresca', 'Lista y cortada a bordo, según lo que pida el pique del día.', true],
-    ['guide', 'Patrón y guía', 'Patrón al timón y un guía que te ayuda a encarnar, tirar y sacar.'],
-    ['safe', 'Seguridad a bordo', 'Chalecos salvavidas para todos los pescadores.'],
-    ['cool', 'Tachos para tu pesca', 'Lo que sacás vuelve con vos a casa.'],
-    ['group', 'Hasta 8 pescadores', 'Lugar para pescar cómodo, solo o con tu grupo.']
-  ];
 
 
   // Fotos de capturas (se abren en el visor)
   const PHOTOS = [
-    ['media/fotos/n07.jpg', 'Pescador con campera naranja levantando un tiburón a bordo del semirrígido'],
-    ['media/fotos/n21.jpg', 'Pescador con sombrero mostrando un pequeño tiburón en la cubierta del bote'],
-    ['media/fotos/n11.jpg', 'Pescadora con sombrero y chaleco salvavidas mostrando una corvina a bordo'],
-    ['media/fotos/n16.jpg', 'Pescador con chaleco salvavidas sosteniendo un pescado grande de lomo manchado'],
-    ['media/fotos/n04.jpg', 'Pescador mostrando una raya en la proa del semirrígido, con el mar de fondo'],
-    ['media/f2.jpg', 'Pescador mostrando un pez limón amarillo y plateado a bordo'],
-    ['media/fotos/n03.jpg', 'Pescador con gorra levantando un pescado junto al tacho lleno de la pesca del día'],
-    ['media/fotos/n17.jpg', 'Tres chicos en la playa junto al bote, cada uno con su pescado, uno de ellos una raya'],
-    ['media/fotos/n10.jpg', 'Dos pescadores a bordo, uno sostiene una raya grande con forma de guitarra'],
-    ['media/fotos/n13.jpg', 'Grupo de pescadores en el semirrígido alrededor de un tacho lleno de pescados'],
-    ['media/fotos/n20.jpg', 'Pescador joven con chaleco salvavidas mostrando un pescado plateado'],
-    ['media/fotos/n05.jpg', 'Pescador con chaleco salvavidas sosteniendo un pez limón junto a la caña'],
-    ['media/fotos/n22.jpg', 'Pescador con chaleco salvavidas mostrando varios pescados en cada mano, mar abierto de fondo'],
-    ['media/fotos/n06.jpg', 'Pescador con gorra y lentes mostrando un pescado grande de color oscuro'],
-    ['media/fotos/n12.jpg', 'Pescador con campera camuflada mostrando un pescado plateado a bordo'],
-    ['media/fotos/n01.jpg', 'Pescador con buzo celeste levantando una corvina y festejando con el puño en alto'],
-    ['media/f1.jpg', 'Pescador mostrando un pequeño tiburón en el semirrígido, con otros pescadores atrás'],
-    ['media/fotos/n18.jpg', 'Pescador con campera oscura mostrando una corvina en la cubierta del bote'],
-    ['media/fotos/n19.jpg', 'Pescador sentado en el semirrígido mostrando un pescado plateado y la caña'],
-    ['media/fotos/n15.jpg', 'Pescador con lentes levantando un pescado chato y haciendo pulgar arriba'],
-    ['media/fotos/n02.jpg', 'Tres pescadores con sombreros y chalecos sosteniendo juntos un tiburón a bordo'],
-    ['media/fotos/n08.jpg', 'Pescador con campera de lluvia amarilla sacando una raya del agua'],
-    ['media/fotos/n14.jpg', 'Pescador con gorra mostrando un pescado a bordo, con el mar de fondo'],
-    ['media/v15.jpg', 'Pescador sentado en el semirrígido junto a un tacho lleno de pescados'],
-    ['media/v05.jpg', 'Tacho azul lleno de pescados de la jornada, a bordo del semirrígido']
+    ['media/fotos/n07.jpg', 'Pescador con campera naranja levantando un tiburón a bordo del semirrígido', 1172, 1198],
+    ['media/fotos/n21.jpg', 'Pescador con sombrero mostrando un pequeño tiburón en la cubierta del bote', 1048, 1400],
+    ['media/fotos/n11.jpg', 'Pescadora con sombrero y chaleco salvavidas mostrando una corvina a bordo', 885, 1182],
+    ['media/fotos/n16.jpg', 'Pescador con chaleco salvavidas sosteniendo un pescado grande de lomo manchado', 731, 1305],
+    ['media/fotos/n04.jpg', 'Pescador mostrando una raya en la proa del semirrígido, con el mar de fondo', 1172, 657],
+    ['media/f2.jpg', 'Pescador mostrando un pez limón amarillo y plateado a bordo', 1200, 1600],
+    ['media/fotos/n03.jpg', 'Pescador con gorra levantando un pescado junto al tacho lleno de la pesca del día', 731, 977],
+    ['media/fotos/n17.jpg', 'Tres chicos en la playa junto al bote, cada uno con su pescado, uno de ellos una raya', 731, 977],
+    ['media/fotos/n10.jpg', 'Dos pescadores a bordo, uno sostiene una raya grande con forma de guitarra', 731, 977],
+    ['media/fotos/n13.jpg', 'Grupo de pescadores en el semirrígido alrededor de un tacho lleno de pescados', 731, 977],
+    ['media/fotos/n20.jpg', 'Pescador joven con chaleco salvavidas mostrando un pescado plateado', 731, 977],
+    ['media/fotos/n05.jpg', 'Pescador con chaleco salvavidas sosteniendo un pez limón junto a la caña', 731, 977],
+    ['media/fotos/n22.jpg', 'Pescador con chaleco salvavidas mostrando varios pescados en cada mano, mar abierto de fondo', 1172, 523],
+    ['media/fotos/n06.jpg', 'Pescador con gorra y lentes mostrando un pescado grande de color oscuro', 713, 955],
+    ['media/fotos/n12.jpg', 'Pescador con campera camuflada mostrando un pescado plateado a bordo', 731, 977],
+    ['media/fotos/n01.jpg', 'Pescador con buzo celeste levantando una corvina y festejando con el puño en alto', 731, 977],
+    ['media/f1.jpg', 'Pescador mostrando un pequeño tiburón en el semirrígido, con otros pescadores atrás', 946, 1260],
+    ['media/fotos/n18.jpg', 'Pescador con campera oscura mostrando una corvina en la cubierta del bote', 731, 977],
+    ['media/fotos/n19.jpg', 'Pescador sentado en el semirrígido mostrando un pescado plateado y la caña', 731, 977],
+    ['media/fotos/n15.jpg', 'Pescador con lentes levantando un pescado chato y haciendo pulgar arriba', 731, 1305],
+    ['media/fotos/n02.jpg', 'Tres pescadores con sombreros y chalecos sosteniendo juntos un tiburón a bordo', 731, 548],
+    ['media/fotos/n08.jpg', 'Pescador con campera de lluvia amarilla sacando una raya del agua', 731, 1305],
+    ['media/fotos/n14.jpg', 'Pescador con gorra mostrando un pescado a bordo, con el mar de fondo', 1172, 657],
+    ['media/v15.jpg', 'Pescador sentado en el semirrígido junto a un tacho lleno de pescados', 576, 1024],
+    ['media/v05.jpg', 'Tacho azul lleno de pescados de la jornada, a bordo del semirrígido', 464, 832]
   ];
   const SHOW = 12;
 
@@ -73,24 +56,14 @@
     { id: 'v13', cap: 'Caña en mano', d: 3, fit: true }
   ];
 
-  const FAQ = [
-    ['¿Necesito saber pescar?', 'No. El guía te enseña a encarnar, tirar y sacar el pescado. Es una salida pensada tanto para principiantes como para pescadores con experiencia.'],
-    ['¿Qué pasa si hay mal tiempo?', 'La seguridad va primero: si el viento o el mar no acompañan, reprogramamos la salida sin costo.'],
-    ['¿Puedo llevar mi propio equipo?', 'Sí, podés traer tus cañas y señuelos. Igual tenés el equipo del bote a disposición.'],
-    ['¿Pueden venir chicos?', 'Sí, acompañados por un adulto. Consultanos la edad antes de reservar.'],
-    ['¿Me llevo lo que pesco?', 'Sí. Respetamos las medidas mínimas y las especies protegidas.'],
-    ['¿Cómo se reserva?', 'Escribinos por WhatsApp con la fecha, la duración y cuántos son, y te confirmamos disponibilidad y horario.']
-  ];
 
   // ---------- Render ----------
   const mmss = s => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}`;
   const playIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>';
 
-  $('inc').innerHTML = INC.map(([ic, t, d, key]) =>
-    `<div class="it${key ? ' key' : ''} rv" role="listitem"><span class="ic"><svg viewBox="0 0 32 32" aria-hidden="true">${ICON[ic]}</svg></span><h3>${t}</h3><p>${d}</p></div>`).join('');
 
-  $('catch').innerHTML = PHOTOS.map(([src, alt], i) =>
-    `<button type="button" data-i="${i}"${i >= SHOW ? ' class="hide"' : ''} aria-label="Ampliar foto ${i + 1} de ${PHOTOS.length}: ${alt}"><img src="${src}" alt="" loading="lazy"></button>`).join('');
+  $('catch').innerHTML = PHOTOS.map(([src, alt, w, h], i) =>
+    `<button type="button" data-i="${i}"${i >= SHOW ? ' class="hide"' : ''} aria-label="Ampliar foto ${i + 1} de ${PHOTOS.length}: ${alt}"><img src="${src}" alt="" width="${w}" height="${h}" loading="lazy"></button>`).join('');
   $('more').textContent = `Ver todas las fotos (${PHOTOS.length})`;
   $('more').addEventListener('click', () => {
     document.querySelectorAll('#catch .hide').forEach(b => b.classList.remove('hide'));
@@ -108,7 +81,6 @@
       ${v.cut ? '' : `<span class="cap" aria-hidden="true">${v.cap}</span>`}
     </div>`).join('');
 
-  $('faq').innerHTML = FAQ.map(([q, a]) => `<div><h3>${q}</h3><p>${a}</p></div>`).join('');
 
   // Enlaces de WhatsApp con mensaje precargado
   document.querySelectorAll('.js-wa').forEach(a => { a.href = waLink(a.dataset.msg || 'Hola, quiero consultar por una salida de pesca.'); });

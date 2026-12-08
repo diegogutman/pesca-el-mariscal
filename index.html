@@ -148,7 +148,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=202612072215">
+<link rel="stylesheet" href="css/styles.css?v=202612081200">
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -175,7 +175,7 @@
 <main id="contenido" tabindex="-1">
 
 <section class="hero" id="inicio" aria-labelledby="titulo">
-  <div class="px" aria-hidden="true"><img class="px-img" src="img/playa.jpg" alt=""></div>
+  <div class="px" aria-hidden="true"><img width="1400" height="932" class="px-img" src="img/playa.jpg" alt="" fetchpriority="high"></div>
   <div class="hero-veil" aria-hidden="true"></div>
   <div class="hero-in">
     <div class="hero-txt">
@@ -195,7 +195,7 @@
     <div class="hero-media">
       <video class="hero-vid" src="media/v06.mp4" poster="media/v06.jpg" autoplay muted loop playsinline preload="auto" aria-label="Video sin sonido: el semirrígido El Mariscal navegando mar adentro"></video>
       <button class="hero-pause" id="heroPause" type="button" aria-pressed="false" aria-label="Pausar el video de portada"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/><path class="i-play" d="M8 5v14l11-7z" fill="currentColor"/></svg></button>
-      <figure class="hero-pic"><img src="media/fotos/n09.jpg" alt="Pescador sonriente a bordo del semirrígido El Mariscal, con la caña en una mano y un pescado recién sacado en la otra"></figure>
+      <figure class="hero-pic"><img width="1049" height="1400" src="media/fotos/n09.jpg" alt="Pescador sonriente a bordo del semirrígido El Mariscal, con la caña en una mano y un pescado recién sacado en la otra"></figure>
     </div>
   </div>
 </section>
@@ -207,12 +207,19 @@
       <p class="lead">Cada excursión es completa: navegación, equipo, carnada y un guía que sabe dónde está el pique ese día. Si nunca pescaste, te enseñamos a bordo.</p>
       <p class="lead">El semirrígido es rápido y estable: pasa la rompiente en minutos y llega a pesqueros que desde la escollera no se alcanzan.</p>
     </div>
-    <div class="inc" id="inc" role="list" aria-label="Qué incluye la excursión"></div>
+    <div class="inc" id="inc" role="list" aria-label="Qué incluye la excursión">
+        <div class="it key rv" role="listitem"><span class="ic"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 27L25 4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="10" cy="22" r="3.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M25 4q4 9 1 16a3 3 0 1 1-4-1.5" fill="none" stroke="#e63323" stroke-width="2"/></svg></span><h3>Equipo de pesca completo</h3><p>Cañas, reeles, líneas, anzuelos y plomadas preparados para cada pesquero.</p></div>
+        <div class="it key rv" role="listitem"><span class="ic"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16c6-7 15-8 22-1-7 7-16 6-22 1z" fill="#e63323"/><path d="M25 15l5-4v9z" fill="#e63323"/><circle cx="9" cy="15" r="1.6" fill="#fff"/></svg></span><h3>Carnada fresca</h3><p>Lista y cortada a bordo, según lo que pida el pique del día.</p></div>
+        <div class="it rv" role="listitem"><span class="ic"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="10" r="5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M6 29c1.5-7 5.5-10 10-10s8.5 3 10 10" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M10 7h12" stroke="#e63323" stroke-width="2.2"/></svg></span><h3>Patrón y guía</h3><p>Patrón al timón y un guía que te ayuda a encarnar, tirar y sacar.</p></div>
+        <div class="it rv" role="listitem"><span class="ic"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3l10 4v8c0 7-4.5 11.5-10 13-5.5-1.5-10-6-10-13V7z" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M11 15.5l3.5 3.5 6.5-7" fill="none" stroke="#e63323" stroke-width="2.2"/></svg></span><h3>Seguridad a bordo</h3><p>Chalecos salvavidas para todos los pescadores.</p></div>
+        <div class="it rv" role="listitem"><span class="ic"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="5" width="22" height="5" rx="1.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M7.5 10h17l-1.8 16.2a2.2 2.2 0 0 1-2.2 1.8h-9a2.2 2.2 0 0 1-2.2-1.8z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M11 15.5h10M11.6 20.5h8.8" stroke="#e63323" stroke-width="2.2" stroke-linecap="round"/></svg></span><h3>Tachos para tu pesca</h3><p>Lo que sacás vuelve con vos a casa.</p></div>
+        <div class="it rv" role="listitem"><span class="ic"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="10" cy="11" r="4" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="22" cy="11" r="4" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M3 27c1-6 3.5-9 7-9s6 3 7 9M15 27c1-6 3.5-9 7-9s6 3 7 9" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></span><h3>Hasta 8 pescadores</h3><p>Lugar para pescar cómodo, solo o con tu grupo.</p></div>
+    </div>
   </div>
 </section>
 
 <section class="pxband" aria-labelledby="h-costa">
-  <div class="px"><img class="px-img" src="img/muelle-panoramica.jpg" alt="Escollera de piedras de Santa Clara del Mar, con pescadores en la punta y olas rompiendo en el mar abierto"></div>
+  <div class="px"><img width="1400" height="531" class="px-img" src="img/muelle-panoramica.jpg" alt="Escollera de piedras de Santa Clara del Mar, con pescadores en la punta y olas rompiendo en el mar abierto"></div>
   <div class="pxband-in">
     <h2 id="h-costa">Escolleras, mar abierto y pesqueros a minutos de la costa</h2>
     <p>Santa Clara del Mar, costa atlántica bonaerense</p>
@@ -268,23 +275,23 @@
     </div>
     <a class="fb-shot" href="https://www.facebook.com/people/Excursiones-De-Pesca-ElMariscal/100089260911700/" target="_blank" rel="noopener" aria-label="Abrir la página de Facebook de Excursiones De Pesca ElMariscal">
       <span class="fb-bar" aria-hidden="true"><i></i><i></i><i></i><span>facebook.com · Excursiones De Pesca ElMariscal</span></span>
-      <img src="media/facebook.jpg" alt="Página de Facebook de Excursiones De Pesca ElMariscal, con 8,1 mil seguidores" loading="lazy">
+      <img width="1400" height="691" src="media/facebook.jpg" alt="Página de Facebook de Excursiones De Pesca ElMariscal, con 8,1 mil seguidores" loading="lazy">
     </a>
   </div>
   <div class="wrap fb-more">
     <figure>
-      <a class="fb-shot" aria-label="Ver la publicación de la Escuelita Municipal de Pesca en nuestro Facebook" href="https://www.facebook.com/people/Excursiones-De-Pesca-ElMariscal/100089260911700/" target="_blank" rel="noopener"><img src="media/fb-post.jpg" alt="Publicación en Facebook con fotos de la excursión embarcada de la Escuelita Municipal de Pesca de Santa Clara del Mar" loading="lazy"></a>
+      <a class="fb-shot" aria-label="Ver la publicación de la Escuelita Municipal de Pesca en nuestro Facebook" href="https://www.facebook.com/people/Excursiones-De-Pesca-ElMariscal/100089260911700/" target="_blank" rel="noopener"><img width="998" height="1072" src="media/fb-post.jpg" alt="Publicación en Facebook con fotos de la excursión embarcada de la Escuelita Municipal de Pesca de Santa Clara del Mar" loading="lazy"></a>
       <figcaption>En nuestra página: la excursión de pesca embarcada de la Escuelita Municipal de Pesca de Santa Clara del Mar, con fotos de la Secretaría de Deportes de Mar Chiquita.</figcaption>
     </figure>
     <figure>
-      <a class="fb-shot" aria-label="Ver las fotos de las salidas en nuestro Facebook" href="https://www.facebook.com/people/Excursiones-De-Pesca-ElMariscal/100089260911700/" target="_blank" rel="noopener"><img src="media/fb-fotos.jpg" alt="Fotos publicadas en la página de Facebook: capturas a bordo y flyers de concursos de pesca" loading="lazy"></a>
+      <a class="fb-shot" aria-label="Ver las fotos de las salidas en nuestro Facebook" href="https://www.facebook.com/people/Excursiones-De-Pesca-ElMariscal/100089260911700/" target="_blank" rel="noopener"><img width="718" height="798" src="media/fb-fotos.jpg" alt="Fotos publicadas en la página de Facebook: capturas a bordo y flyers de concursos de pesca" loading="lazy"></a>
       <figcaption>Las fotos de cada salida y las novedades de concursos de pesca en la zona.</figcaption>
     </figure>
   </div>
 </section>
 
 <section class="pxband" aria-labelledby="h-amanecer">
-  <div class="px"><img class="px-img" src="img/atardecer.jpg" alt="Amanecer sobre el mar en Santa Clara del Mar, con el cielo rosado reflejado en la arena mojada"></div>
+  <div class="px"><img width="1400" height="1050" class="px-img" src="img/atardecer.jpg" alt="Amanecer sobre el mar en Santa Clara del Mar, con el cielo rosado reflejado en la arena mojada"></div>
   <div class="pxband-in">
     <h2 id="h-amanecer">Salimos temprano, volvemos con la pesca</h2>
     <p>Cada jornada se arma según la marea y el viento del día</p>
@@ -305,7 +312,7 @@
       </div>
     </div>
     <aside aria-label="Foto de una salida">
-      <figure class="ph bf"><img class="bfbg" src="media/v14.jpg" alt="" aria-hidden="true" loading="lazy"><img src="media/v14.jpg" alt="Grupo de pescadores sentados a bordo del semirrígido, con las cañas en el agua y mar calmo alrededor" loading="lazy"></figure>
+      <figure class="ph bf"><img width="576" height="768" class="bfbg" src="media/v14.jpg" alt="" aria-hidden="true" loading="lazy"><img width="576" height="768" src="media/v14.jpg" alt="Grupo de pescadores sentados a bordo del semirrígido, con las cañas en el agua y mar calmo alrededor" loading="lazy"></figure>
     </aside>
   </div>
 </section>
@@ -313,12 +320,19 @@
 <section class="band tint" id="preguntas" aria-labelledby="h-faq">
   <div class="wrap">
     <div class="head"><h2 id="h-faq">Preguntas frecuentes</h2></div>
-    <div class="faq" id="faq"></div>
+    <div class="faq" id="faq">
+      <div><h3>¿Necesito saber pescar?</h3><p>No. El guía te enseña a encarnar, tirar y sacar el pescado. Es una salida pensada tanto para principiantes como para pescadores con experiencia.</p></div>
+      <div><h3>¿Qué pasa si hay mal tiempo?</h3><p>La seguridad va primero: si el viento o el mar no acompañan, reprogramamos la salida sin costo.</p></div>
+      <div><h3>¿Puedo llevar mi propio equipo?</h3><p>Sí, podés traer tus cañas y señuelos. Igual tenés el equipo del bote a disposición.</p></div>
+      <div><h3>¿Pueden venir chicos?</h3><p>Sí, acompañados por un adulto. Consultanos la edad antes de reservar.</p></div>
+      <div><h3>¿Me llevo lo que pesco?</h3><p>Sí. Respetamos las medidas mínimas y las especies protegidas.</p></div>
+      <div><h3>¿Cómo se reserva?</h3><p>Escribinos por WhatsApp con la fecha, la duración y cuántos son, y te confirmamos disponibilidad y horario.</p></div>
+    </div>
   </div>
 </section>
 
 <section class="contact" id="contacto" aria-labelledby="h-contacto">
-  <div class="px" aria-hidden="true"><img class="px-img" src="img/muelle.jpg" alt="" loading="lazy"></div>
+  <div class="px" aria-hidden="true"><img width="1400" height="1029" class="px-img" src="img/muelle.jpg" alt="" loading="lazy"></div>
   <div class="contact-shade" aria-hidden="true"></div>
   <div class="wrap contact-in">
     <div>
@@ -361,6 +375,6 @@
   <button class="lb-n next" id="lbn" type="button" aria-label="Foto siguiente">›</button>
 </div>
 
-<script src="js/main.js?v=202612072215"></script>
+<script src="js/main.js?v=202612081200"></script>
 </body>
 </html>
