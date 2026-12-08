@@ -3,7 +3,6 @@
   const WA = '5491167271080';
   const waLink = msg => `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
   const $ = id => document.getElementById(id);
-  const fmt = n => '$ ' + n.toLocaleString('es-AR');
 
   // ---------- Datos ----------
 
@@ -28,31 +27,31 @@
 
   // Fotos de capturas (se abren en el visor)
   const PHOTOS = [
-    'media/fotos/n07.jpg',
-    'media/fotos/n21.jpg',
-    'media/fotos/n11.jpg',
-    'media/fotos/n16.jpg',
-    'media/fotos/n04.jpg',
-    'media/f2.jpg',
-    'media/fotos/n03.jpg',
-    'media/fotos/n17.jpg',
-    'media/fotos/n10.jpg',
-    'media/fotos/n13.jpg',
-    'media/fotos/n20.jpg',
-    'media/fotos/n05.jpg',
-    'media/fotos/n22.jpg',
-    'media/fotos/n06.jpg',
-    'media/fotos/n12.jpg',
-    'media/fotos/n01.jpg',
-    'media/f1.jpg',
-    'media/fotos/n18.jpg',
-    'media/fotos/n19.jpg',
-    'media/fotos/n15.jpg',
-    'media/fotos/n02.jpg',
-    'media/fotos/n08.jpg',
-    'media/fotos/n14.jpg',
-    'media/v15.jpg',
-    'media/v05.jpg'
+    ['media/fotos/n07.jpg', 'Pescador con campera naranja levantando un tiburón a bordo del semirrígido'],
+    ['media/fotos/n21.jpg', 'Pescador con sombrero mostrando un pequeño tiburón en la cubierta del bote'],
+    ['media/fotos/n11.jpg', 'Pescadora con sombrero y chaleco salvavidas mostrando una corvina a bordo'],
+    ['media/fotos/n16.jpg', 'Pescador con chaleco salvavidas sosteniendo un pescado grande de lomo manchado'],
+    ['media/fotos/n04.jpg', 'Pescador mostrando una raya en la proa del semirrígido, con el mar de fondo'],
+    ['media/f2.jpg', 'Pescador mostrando un pez limón amarillo y plateado a bordo'],
+    ['media/fotos/n03.jpg', 'Pescador con gorra levantando un pescado junto al tacho lleno de la pesca del día'],
+    ['media/fotos/n17.jpg', 'Tres chicos en la playa junto al bote, cada uno con su pescado, uno de ellos una raya'],
+    ['media/fotos/n10.jpg', 'Dos pescadores a bordo, uno sostiene una raya grande con forma de guitarra'],
+    ['media/fotos/n13.jpg', 'Grupo de pescadores en el semirrígido alrededor de un tacho lleno de pescados'],
+    ['media/fotos/n20.jpg', 'Pescador joven con chaleco salvavidas mostrando un pescado plateado'],
+    ['media/fotos/n05.jpg', 'Pescador con chaleco salvavidas sosteniendo un pez limón junto a la caña'],
+    ['media/fotos/n22.jpg', 'Pescador con chaleco salvavidas mostrando varios pescados en cada mano, mar abierto de fondo'],
+    ['media/fotos/n06.jpg', 'Pescador con gorra y lentes mostrando un pescado grande de color oscuro'],
+    ['media/fotos/n12.jpg', 'Pescador con campera camuflada mostrando un pescado plateado a bordo'],
+    ['media/fotos/n01.jpg', 'Pescador con buzo celeste levantando una corvina y festejando con el puño en alto'],
+    ['media/f1.jpg', 'Pescador mostrando un pequeño tiburón en el semirrígido, con otros pescadores atrás'],
+    ['media/fotos/n18.jpg', 'Pescador con campera oscura mostrando una corvina en la cubierta del bote'],
+    ['media/fotos/n19.jpg', 'Pescador sentado en el semirrígido mostrando un pescado plateado y la caña'],
+    ['media/fotos/n15.jpg', 'Pescador con lentes levantando un pescado chato y haciendo pulgar arriba'],
+    ['media/fotos/n02.jpg', 'Tres pescadores con sombreros y chalecos sosteniendo juntos un tiburón a bordo'],
+    ['media/fotos/n08.jpg', 'Pescador con campera de lluvia amarilla sacando una raya del agua'],
+    ['media/fotos/n14.jpg', 'Pescador con gorra mostrando un pescado a bordo, con el mar de fondo'],
+    ['media/v15.jpg', 'Pescador sentado en el semirrígido junto a un tacho lleno de pescados'],
+    ['media/v05.jpg', 'Tacho azul lleno de pescados de la jornada, a bordo del semirrígido']
   ];
   const SHOW = 12;
 
@@ -88,23 +87,25 @@
   const playIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>';
 
   $('inc').innerHTML = INC.map(([ic, t, d, key]) =>
-    `<div class="it${key ? ' key' : ''} rv"><span class="ic"><svg viewBox="0 0 32 32" aria-hidden="true">${ICON[ic]}</svg></span><h3>${t}</h3><p>${d}</p></div>`).join('');
+    `<div class="it${key ? ' key' : ''} rv" role="listitem"><span class="ic"><svg viewBox="0 0 32 32" aria-hidden="true">${ICON[ic]}</svg></span><h3>${t}</h3><p>${d}</p></div>`).join('');
 
-  $('catch').innerHTML = PHOTOS.map((src, i) =>
-    `<button type="button" data-i="${i}"${i >= SHOW ? ' class="hide"' : ''} aria-label="Ver foto ${i + 1} de ${PHOTOS.length}"><img src="${src}" alt="Captura a bordo del semirrígido El Mariscal" loading="lazy"></button>`).join('');
+  $('catch').innerHTML = PHOTOS.map(([src, alt], i) =>
+    `<button type="button" data-i="${i}"${i >= SHOW ? ' class="hide"' : ''} aria-label="Ampliar foto ${i + 1} de ${PHOTOS.length}: ${alt}"><img src="${src}" alt="" loading="lazy"></button>`).join('');
   $('more').textContent = `Ver todas las fotos (${PHOTOS.length})`;
   $('more').addEventListener('click', () => {
     document.querySelectorAll('#catch .hide').forEach(b => b.classList.remove('hide'));
     $('more').parentElement.remove();
+    const next = document.querySelector(`#catch [data-i="${SHOW}"]`);
+    if (next) next.focus();
   });
 
   $('vids').innerHTML = VIDS.map(v => `
-    <div class="vcard${v.big ? ' big' : ''}${v.fit ? ' fit' : ''}" data-v="${v.id}"${v.cut ? ` style="--cut:${v.cut}"` : ''}${v.zoom ? ` style="--zoom:${v.zoom}"` : ''}>
-      ${v.fit ? `<img class="vbg" src="media/${v.id}.jpg" alt="" loading="lazy">` : ''}
-      <video src="media/${v.id}.mp4" poster="media/${v.id}.jpg" preload="none" playsinline></video>
-      <span class="dur">${mmss(v.d)}</span>
-      <button class="play" type="button" aria-label="Reproducir: ${v.cap}">${playIcon}</button>
-      ${v.cut ? '' : `<span class="cap">${v.cap}</span>`}
+    <div role="listitem" class="vcard${v.big ? ' big' : ''}${v.fit ? ' fit' : ''}" data-v="${v.id}"${v.cut ? ` style="--cut:${v.cut}"` : ''}${v.zoom ? ` style="--zoom:${v.zoom}"` : ''}>
+      ${v.fit ? `<img class="vbg" src="media/${v.id}.jpg" alt="" aria-hidden="true" loading="lazy">` : ''}
+      <video src="media/${v.id}.mp4" poster="media/${v.id}.jpg" preload="none" playsinline aria-hidden="true"></video>
+      <span class="dur" aria-hidden="true">${mmss(v.d)}</span>
+      <button class="play" type="button" data-cap="${v.cap} (${v.d} segundos)" aria-label="Reproducir video con sonido: ${v.cap} (${v.d} segundos)">${playIcon}</button>
+      ${v.cut ? '' : `<span class="cap" aria-hidden="true">${v.cap}</span>`}
     </div>`).join('');
 
   $('faq').innerHTML = FAQ.map(([q, a]) => `<div><h3>${q}</h3><p>${a}</p></div>`).join('');
@@ -112,13 +113,27 @@
   // Enlaces de WhatsApp con mensaje precargado
   document.querySelectorAll('.js-wa').forEach(a => { a.href = waLink(a.dataset.msg || 'Hola, quiero consultar por una salida de pesca.'); });
 
+  // Aviso para lectores de pantalla en los enlaces que abren otra pestaña o app
+  document.querySelectorAll('a[target="_blank"]').forEach(a => {
+    const note = a.classList.contains('js-wa') ? ' (abre WhatsApp en una pestaña nueva)' : ' (se abre en una pestaña nueva)';
+    if (a.hasAttribute('aria-label')) a.setAttribute('aria-label', a.getAttribute('aria-label') + note);
+    else a.insertAdjacentHTML('beforeend', `<span class="sr-only">${note}</span>`);
+  });
+
   // ---------- Videos: tocar para reproducir con sonido ----------
   const cards = document.querySelectorAll('.vcard');
+  const setState = (card, on) => {
+    card.classList.toggle('on', on);
+    const b = card.querySelector('.play');
+    const cap = b.dataset.cap || b.getAttribute('aria-label').replace(/^(Reproducir|Pausar) video con sonido: /, '');
+    b.dataset.cap = cap;
+    b.setAttribute('aria-label', `${on ? 'Pausar' : 'Reproducir'} video con sonido: ${cap}`);
+  };
   const stopAll = except => cards.forEach(c => {
     if (c === except) return;
     const v = c.querySelector('video');
     if (!v.paused) v.pause();
-    c.classList.remove('on');
+    setState(c, false);
   });
   cards.forEach(card => {
     const v = card.querySelector('video');
@@ -126,18 +141,27 @@
       if (v.paused) {
         stopAll(card);
         v.muted = false;
-        v.play().then(() => card.classList.add('on')).catch(() => card.classList.remove('on'));
+        v.play().then(() => setState(card, true)).catch(() => setState(card, false));
       } else {
         v.pause();
-        card.classList.remove('on');
+        setState(card, false);
       }
     });
-    v.addEventListener('ended', () => card.classList.remove('on'));
+    v.addEventListener('ended', () => setState(card, false));
   });
 
   // Video de portada: sin movimiento si el usuario lo pidió
   const hero = document.querySelector('.hero-vid');
-  if (hero && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { hero.removeAttribute('autoplay'); hero.pause(); }
+  const heroBtn = $('heroPause');
+  const heroState = paused => {
+    heroBtn.setAttribute('aria-pressed', String(paused));
+    heroBtn.setAttribute('aria-label', paused ? 'Reproducir el video de portada' : 'Pausar el video de portada');
+    heroBtn.classList.toggle('paused', paused);
+  };
+  if (hero && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { hero.removeAttribute('autoplay'); hero.pause(); heroState(true); }
+  heroBtn.addEventListener('click', () => {
+    if (hero.paused) { hero.play(); heroState(false); } else { hero.pause(); heroState(true); }
+  });
 
   // ---------- Parallax de las fotos de Santa Clara ----------
   const pxImgs = [...document.querySelectorAll('.px-img')];
@@ -170,11 +194,17 @@
     burger.setAttribute('aria-expanded', String(open)); burger.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
   });
   menu.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.contains('open')) { closeMenu(); burger.focus(); } });
 
   // ---------- Visor de fotos ----------
   const lb = $('lb'), lbimg = $('lbimg'), lbcap = $('lbcap');
   let cur = 0, lastFocus = null;
-  const show = i => { cur = (i + PHOTOS.length) % PHOTOS.length; lbimg.src = PHOTOS[cur]; lbimg.alt = 'Captura a bordo del semirrígido El Mariscal'; lbcap.textContent = `${cur + 1} / ${PHOTOS.length}`; };
+  const show = i => {
+    cur = (i + PHOTOS.length) % PHOTOS.length;
+    const [src, alt] = PHOTOS[cur];
+    lbimg.src = src; lbimg.alt = alt;
+    lbcap.innerHTML = `<span class="sr-only">Foto </span>${cur + 1}<span aria-hidden="true"> / </span><span class="sr-only"> de </span>${PHOTOS.length}<span class="sr-only">: ${alt}</span>`;
+  };
   const openLb = i => { lastFocus = document.activeElement; show(i); lb.hidden = false; document.body.style.overflow = 'hidden'; $('lbx').focus(); };
   const closeLb = () => { lb.hidden = true; document.body.style.overflow = ''; lastFocus && lastFocus.focus(); };
   $('catch').addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (b) openLb(+b.dataset.i); });
@@ -185,6 +215,13 @@
   document.addEventListener('keydown', e => {
     if (lb.hidden) return;
     if (e.key === 'Escape') closeLb();
+    if (e.key === 'Tab') {
+      // mantener el foco dentro del visor
+      const f = [...lb.querySelectorAll('button')];
+      const i = f.indexOf(document.activeElement);
+      e.preventDefault();
+      f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
+    }
     if (e.key === 'ArrowLeft') show(cur - 1);
     if (e.key === 'ArrowRight') show(cur + 1);
   });
