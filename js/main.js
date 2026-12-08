@@ -70,7 +70,7 @@
     { id: 'v12', cap: 'Pescando a la deriva', d: 8, fit: true },
     { id: 'v01', cap: 'Listos para salir desde la playa', d: 71 },
     { id: 'v07', cap: 'Visita en el pesquero', d: 12, zoom: 1.24 },
-    { id: 'v10', cap: 'Atardecer en la escollera', d: 27 },
+    { id: 'v10', cap: 'Amanecer en la escollera', d: 27 },
     { id: 'v13', cap: 'Caña en mano', d: 3, fit: true }
   ];
 
