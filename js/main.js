@@ -82,6 +82,14 @@
     </div>`).join('');
 
 
+  // Copiar el número de WhatsApp
+  document.querySelectorAll('[data-copiar]').forEach(btn => btn.addEventListener('click', async () => {
+    const aviso = btn.nextElementSibling;
+    try { await navigator.clipboard.writeText(btn.dataset.copiar); aviso.textContent = '¡Copiado!'; }
+    catch { getSelection().selectAllChildren(btn.previousElementSibling); aviso.textContent = 'Seleccionado: copialo con Ctrl+C'; }
+    clearTimeout(btn._t); btn._t = setTimeout(() => { aviso.textContent = ''; }, 2500);
+  }));
+
   // Enlaces de WhatsApp con mensaje precargado
   document.querySelectorAll('.js-wa').forEach(a => { a.href = waLink(a.dataset.msg || 'Hola, quiero consultar por una salida de pesca.'); });
 

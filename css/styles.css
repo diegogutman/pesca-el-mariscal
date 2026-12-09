@@ -318,3 +318,15 @@ img[src^="media/"],video[poster^="media/"]{filter:saturate(1.12) contrast(1.06)}
 @keyframes ring{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.7);opacity:0}}
 @media (prefers-reduced-motion:no-preference){.tanza.hooked .anzuelo{animation:tugh .9s ease-out .25s 1}}
 @keyframes tugh{0%,100%{transform:none}25%{transform:translateY(-12px)}50%{transform:translateY(-4px)}75%{transform:translateY(-8px)}}
+
+/* Número de WhatsApp visible, para copiar */
+.wa-num{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:6px 0 0;font-size:15px;color:var(--soft)}
+.wa-num .num{font:700 19px/1.2 Barlow,sans-serif;color:var(--ink);letter-spacing:.02em;font-variant-numeric:tabular-nums;user-select:all}
+.copiar{font:700 13px Barlow,sans-serif;color:var(--sea2);background:transparent;border:1.5px solid currentColor;border-radius:999px;padding:3px 12px;cursor:pointer}
+.copiar:hover{background:rgba(13,74,90,.08)}
+.copiado{font-size:13px;font-weight:700;color:#1b7a43}
+.wa-num-pie{color:#b9d0d0}
+.wa-num-pie .num{color:#fff;font-size:17px}
+.wa-num-pie .copiar{color:#fff}
+.wa-num-pie .copiar:hover{background:rgba(255,255,255,.12)}
+.wa-num-pie .copiado{color:#9be0b6}
