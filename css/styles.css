@@ -284,3 +284,21 @@ img[src^="media/"],video[poster^="media/"]{filter:saturate(1.12) contrast(1.06)}
 .xlink:hover{color:var(--acc-dk)}
 .xlink:hover::after,.btn-go:hover::after{transform:translateX(4px)}
 .foot .xlink{color:#fff}
+
+/* reel: indicador de scroll que suelta o recoge tanza */
+.reel{position:fixed;top:86px;right:max(14px,env(safe-area-inset-right,0px));z-index:19;width:52px;height:52px;padding:0;border:0;border-radius:50%;background:none;cursor:pointer;filter:drop-shadow(0 4px 10px rgba(0,0,0,.35));transition:transform .2s}
+.reel:hover{transform:scale(1.08)}
+.reel svg{width:100%;height:100%;display:block}
+.r-body{fill:var(--sea);stroke:#fff;stroke-width:2.5}
+.r-spool{fill:#0b3d4a;stroke:rgba(255,255,255,.25);stroke-width:1}
+.r-line{fill:none;stroke:var(--acc)}
+.r-spoke{stroke:rgba(255,255,255,.55);stroke-width:2.2;stroke-linecap:round}
+.r-arm{stroke:#fff;stroke-width:3;stroke-linecap:round}
+.r-knob{fill:#fff}
+.r-hub{fill:#fff}
+.tanza{position:fixed;top:112px;right:calc(max(14px,env(safe-area-inset-right,0px)) + 25px);z-index:18;width:2px;height:14px;background:var(--acc);box-shadow:0 0 0 .5px rgba(255,255,255,.5);pointer-events:none;transform-origin:top}
+.anzuelo{position:absolute;left:50%;top:100%;width:26px;height:52px;margin-left:-13px;margin-top:-3px;transform-origin:50% 0;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+@media (prefers-reduced-motion:no-preference){.anzuelo{animation:sway 3s ease-in-out infinite}}
+@keyframes sway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+@media (max-width:600px){.reel{top:78px;width:40px;height:40px;right:10px}.tanza{top:98px;right:29px}}
+@media print{.reel,.tanza{display:none}}

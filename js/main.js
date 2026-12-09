@@ -209,4 +209,34 @@
   } else {
     els.forEach(el => el.classList.add('in'));
   }
+
+  // ---------- Reel: el scroll suelta o recoge tanza ----------
+  const reel = document.getElementById('reel');
+  const tanza = document.getElementById('tanza');
+  const reelRot = document.getElementById('reelRot');
+  const reelLine = document.getElementById('reelLine');
+  if (reel && tanza) {
+    let ticking = false;
+    const draw = () => {
+      ticking = false;
+      const max = document.documentElement.scrollHeight - innerHeight;
+      const p = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
+      const top = tanza.getBoundingClientRect().top;
+      const room = innerHeight - top - (innerWidth <= 600 ? 130 : 150);
+      tanza.style.height = Math.max(14, 14 + p * (room - 14)) + 'px';
+      reelRot.setAttribute('transform', 'rotate(' + (scrollY * 0.45) % 360 + ' 30 30)');
+      const R = 18.5 - p * 9.5;               // radio exterior de la tanza enrollada
+      reelLine.setAttribute('r', ((R + 7) / 2).toFixed(2));
+      reelLine.setAttribute('stroke-width', (R - 7).toFixed(2));
+    };
+    const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(draw); } };
+    addEventListener('scroll', req, { passive: true });
+    addEventListener('resize', req);
+    draw();
+    reel.addEventListener('click', () => {
+      scrollTo({ top: 0 });
+      const first = document.getElementById('contenido');
+      if (first) first.focus({ preventScroll: true });
+    });
+  }
 }
