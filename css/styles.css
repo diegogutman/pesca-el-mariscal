@@ -279,3 +279,8 @@ img[src^="media/"],video[poster^="media/"]{filter:saturate(1.12) contrast(1.06)}
   .lb{grid-template-columns:44px minmax(0,1fr) 44px;padding:16px 4px}
   .lb-n{width:40px;height:40px;font-size:26px}
 }
+.xlink{color:var(--sea3);font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;text-decoration-color:var(--acc)}
+.xlink::after,.btn-go::after{content:"\00a0→";display:inline-block;transition:transform .2s}
+.xlink:hover{color:var(--acc-dk)}
+.xlink:hover::after,.btn-go:hover::after{transform:translateX(4px)}
+.foot .xlink{color:#fff}
