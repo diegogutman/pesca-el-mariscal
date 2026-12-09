@@ -286,7 +286,7 @@ img[src^="media/"],video[poster^="media/"]{filter:saturate(1.12) contrast(1.06)}
 .foot .xlink{color:#fff}
 
 /* reel: indicador de scroll que suelta o recoge tanza */
-.reel{position:fixed;top:86px;right:max(14px,env(safe-area-inset-right,0px));z-index:19;width:52px;height:52px;padding:0;border:0;border-radius:50%;background:none;cursor:pointer;filter:drop-shadow(0 4px 10px rgba(0,0,0,.35));transition:transform .2s}
+.reel{position:fixed;top:86px;right:calc(max(18px,env(safe-area-inset-right,0px)) + 5px);z-index:19;width:52px;height:52px;padding:0;border:0;border-radius:50%;background:none;cursor:pointer;filter:drop-shadow(0 4px 10px rgba(0,0,0,.35));transition:transform .2s}
 .reel:hover{transform:scale(1.08)}
 .reel svg{width:100%;height:100%;display:block}
 .r-body{fill:var(--sea);stroke:#fff;stroke-width:2.5}
@@ -296,9 +296,25 @@ img[src^="media/"],video[poster^="media/"]{filter:saturate(1.12) contrast(1.06)}
 .r-arm{stroke:#fff;stroke-width:3;stroke-linecap:round}
 .r-knob{fill:#fff}
 .r-hub{fill:#fff}
-.tanza{position:fixed;top:112px;right:calc(max(14px,env(safe-area-inset-right,0px)) + 25px);z-index:18;width:2px;height:14px;background:var(--acc);box-shadow:0 0 0 .5px rgba(255,255,255,.5);pointer-events:none;transform-origin:top}
+.tanza{position:fixed;top:112px;right:calc(max(18px,env(safe-area-inset-right,0px)) + 30px);z-index:18;width:2px;height:14px;background:var(--acc);box-shadow:0 0 0 .5px rgba(255,255,255,.5);pointer-events:none;transform-origin:top}
 .anzuelo{position:absolute;left:50%;top:100%;width:26px;height:52px;margin-left:-13px;margin-top:-3px;transform-origin:50% 0;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
 @media (prefers-reduced-motion:no-preference){.anzuelo{animation:sway 3s ease-in-out infinite}}
 @keyframes sway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
-@media (max-width:600px){.reel{top:78px;width:40px;height:40px;right:10px}.tanza{top:98px;right:29px}}
+@media (max-width:600px){.reel{top:78px;width:40px;height:40px;right:calc(max(18px,env(safe-area-inset-right,0px)) + 11px)}.tanza{top:98px}}
 @media print{.reel,.tanza{display:none}}
+/* enganche del botón de WhatsApp */
+.tanza{transition:height .35s cubic-bezier(.3,1.5,.5,1)}
+.tanza.hooked{z-index:31}
+.tanza.hooked .anzuelo{animation:none;transform:none}
+.fab-tip{position:absolute;right:calc(100% + 12px);top:50%;transform:translate(8px,-50%);white-space:nowrap;background:#fff;color:var(--sea);font:700 15px/1 Barlow,sans-serif;padding:10px 14px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+.fab-tip::after{content:"";position:absolute;right:-6px;top:50%;margin-top:-6px;border:6px solid transparent;border-right:0;border-left-color:#fff}
+.fab.hooked .fab-tip{opacity:1;transform:translate(0,-50%)}
+.fab.hooked::before{content:"";position:absolute;inset:0;border-radius:50%;border:3px solid var(--wa);pointer-events:none}
+@media (prefers-reduced-motion:no-preference){
+  .fab.hooked{animation:tug .9s ease-out .25s 1}
+  .fab.hooked::before{animation:ring 1.6s ease-out .4s infinite}
+}
+@keyframes tug{0%{transform:none}25%{transform:translateY(-12px) rotate(-6deg)}50%{transform:translateY(-4px) rotate(4deg)}75%{transform:translateY(-8px) rotate(-2deg)}100%{transform:none}}
+@keyframes ring{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.7);opacity:0}}
+@media (prefers-reduced-motion:no-preference){.tanza.hooked .anzuelo{animation:tugh .9s ease-out .25s 1}}
+@keyframes tugh{0%,100%{transform:none}25%{transform:translateY(-12px)}50%{transform:translateY(-4px)}75%{transform:translateY(-8px)}}

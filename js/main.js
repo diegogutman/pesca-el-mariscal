@@ -210,20 +210,31 @@
     els.forEach(el => el.classList.add('in'));
   }
 
-  // ---------- Reel: el scroll suelta o recoge tanza ----------
+  // ---------- Reel: el scroll suelta o recoge tanza; al final engancha WhatsApp ----------
   const reel = document.getElementById('reel');
   const tanza = document.getElementById('tanza');
   const reelRot = document.getElementById('reelRot');
   const reelLine = document.getElementById('reelLine');
-  if (reel && tanza) {
-    let ticking = false;
+  const fab = document.querySelector('.fab');
+  const anzuelo = tanza && tanza.querySelector('.anzuelo');
+  if (reel && tanza && fab) {
+    let ticking = false, hooked = false;
     const draw = () => {
       ticking = false;
       const max = document.documentElement.scrollHeight - innerHeight;
       const p = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
       const top = tanza.getBoundingClientRect().top;
-      const room = innerHeight - top - (innerWidth <= 600 ? 130 : 150);
-      tanza.style.height = Math.max(14, 14 + p * (room - 14)) + 'px';
+      const hookH = anzuelo.getBoundingClientRect().height || 52;
+      const fabTop = innerHeight - fab.offsetHeight - parseFloat(getComputedStyle(fab).bottom);
+      const free = fabTop - 22 - top - hookH;            // largo máximo colgando arriba del botón
+      const bite = fabTop + 18 - top - hookH * 0.9;       // largo con la curva del anzuelo dentro del botón
+      const now = p >= 0.985;
+      if (now !== hooked) {
+        hooked = now;
+        tanza.classList.toggle('hooked', hooked);
+        fab.classList.toggle('hooked', hooked);
+      }
+      tanza.style.height = (hooked ? bite : Math.max(14, 14 + p * (free - 14))) + 'px';
       reelRot.setAttribute('transform', 'rotate(' + (scrollY * 0.45) % 360 + ' 30 30)');
       const R = 18.5 - p * 9.5;               // radio exterior de la tanza enrollada
       reelLine.setAttribute('r', ((R + 7) / 2).toFixed(2));
